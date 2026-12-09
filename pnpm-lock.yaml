@@ -216,8 +216,8 @@ importers:
         specifier: 0.81.0
         version: 0.81.0
       release-please:
-        specifier: 17.11.2
-        version: 17.11.2(supports-color@7.2.0)
+        specifier: 17.12.0
+        version: 17.12.0(supports-color@7.2.0)
       tsdown:
         specifier: 0.23.8
         version: 0.23.8(oxc-resolver@11.25.0)(tsx@4.23.15)(typescript@6.0.3)
@@ -3510,8 +3510,8 @@ packages:
     resolution: {integrity: sha512-EWV80YgFaVgFrjGCAsV7oybp4GOxbls5RzBg8OB0nKEVXsBJR1JlV8Di1JhCROg3MzTfe1RI8yitIm1eOs68iA==}
     hasBin: true
 
-  release-please@17.11.2:
-    resolution: {integrity: sha512-we0+NgyHjvczxrilD6aujnRNuASd65Jem0dY5evevxSZvz8BnKnB/QRN3UzGA229fcV09lKCYbqeE9HgkXzGmA==}
+  release-please@17.12.0:
+    resolution: {integrity: sha512-bvBgcueTiWuReTp/NInVJtL+g0Yi89Mwfm9rZFBjJp1ZcDbS7EFt8fY2NEViVKFhNxEEtMs+fuVY96dEnKrumw==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -7142,7 +7142,7 @@ snapshots:
     dependencies:
       jsesc: 3.1.0
 
-  release-please@17.11.2(supports-color@7.2.0):
+  release-please@17.12.0(supports-color@7.2.0):
     dependencies:
       '@conventional-commits/parser': 0.4.1
       '@google-automations/git-file-utils': 3.2.2
