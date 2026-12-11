@@ -14,9 +14,9 @@
 
 ## 動作内容
 
-- フラグ・stage・scope・off-ladder・invariant・status ラベルは `README.ja.md` の「動作内容」セクションを参照。設計の経緯は [#169](https://github.com/nozomiishii/git-harvest/issues/169) を参照
-- マージ検出は `lib/merged/` を参照。`isUntouched`（first-parent で独自コミット無しを判定）と `isMerged`（ancestor → 仮想 squash → cherry-pick の 3 段フォールバック）に分かれる
+- フラグ・stage・scope・off-ladder・invariant・status ラベルは `README.ja.md` の「動作内容」セクションを参照する。設計の経緯は [#169](https://github.com/nozomiishii/git-harvest/issues/169) を参照する。
+- マージ検出は `lib/merged/` を参照する。`isUntouched`（first-parent で独自コミット無しを判定）と `isMerged`（ancestor → 仮想 squash → cherry-pick の 3 段フォールバック）に分かれる。
 
 ## ブランドカラー
 
-定義・由来・使用箇所は [docs/brand-color.md](docs/brand-color.md) を参照。
+定義・由来・使用箇所は [docs/brand-color.md](docs/brand-color.md) を参照する。
