@@ -1,5 +1,38 @@
 # Changelog
 
+## [0.3.8](https://github.com/nozomiishii/git-harvest/compare/v0.3.7...v0.3.8) (2026-12-11)
+
+
+### Miscellaneous
+
+* add pull request template ([#484](https://github.com/nozomiishii/git-harvest/issues/484)) ([9690a2c](https://github.com/nozomiishii/git-harvest/commit/9690a2cde0b15a451f5a410124e327662f40913d))
+* align punctuation in AGENTS.md ([#501](https://github.com/nozomiishii/git-harvest/issues/501)) ([e18bc73](https://github.com/nozomiishii/git-harvest/commit/e18bc73fbf9d0e36c8511b8138baec0d996cc9c2))
+* lock file maintenance ([#481](https://github.com/nozomiishii/git-harvest/issues/481)) ([d49f5d9](https://github.com/nozomiishii/git-harvest/commit/d49f5d9fdba814ff8b7f80bf00aa567e4b18f94a))
+* lock file maintenance ([#494](https://github.com/nozomiishii/git-harvest/issues/494)) ([6f8a018](https://github.com/nozomiishii/git-harvest/commit/6f8a0184bc5168a47cc212bd3d797bf3dd42537a))
+* remove .github/CODEOWNERS ([#499](https://github.com/nozomiishii/git-harvest/issues/499)) ([f494866](https://github.com/nozomiishii/git-harvest/commit/f4948661d7f6c36864f9bc1a43cb78d0e3715204))
+* simplify PR template to goal-only structure ([#500](https://github.com/nozomiishii/git-harvest/issues/500)) ([646fdba](https://github.com/nozomiishii/git-harvest/commit/646fdbaafb382fea0bc87245cb3059147d740a81))
+* update 1password/load-secrets-action action to v5.0.2 ([#495](https://github.com/nozomiishii/git-harvest/issues/495)) ([48430a4](https://github.com/nozomiishii/git-harvest/commit/48430a46cfdd2cb1c786b1d0737850cf1d3d6563))
+* update 1password/op docker tag to v2.43.0 ([#487](https://github.com/nozomiishii/git-harvest/issues/487)) ([8b0a673](https://github.com/nozomiishii/git-harvest/commit/8b0a6731e1b34bce9a5b4c274013f14163f838ce))
+* update dependency @types/node to v26.6.10 ([#476](https://github.com/nozomiishii/git-harvest/issues/476)) ([f7cb2a9](https://github.com/nozomiishii/git-harvest/commit/f7cb2a96570c0026920724ea91c86b005b613ad3))
+* update dependency @types/node to v26.6.11 ([#479](https://github.com/nozomiishii/git-harvest/issues/479)) ([a9e68e4](https://github.com/nozomiishii/git-harvest/commit/a9e68e43b3b50d59d2a31ac3a29125ec19357da8))
+* update dependency eslint to v10.16.0 ([#482](https://github.com/nozomiishii/git-harvest/issues/482)) ([3b3fcd0](https://github.com/nozomiishii/git-harvest/commit/3b3fcd0d7cdac6ccc4a6f1fad9c8908207912d2a))
+* update dependency lefthook to v2.2.3 ([#477](https://github.com/nozomiishii/git-harvest/issues/477)) ([60b4d4c](https://github.com/nozomiishii/git-harvest/commit/60b4d4c62120911928e02aa8a0e454cf801648fa))
+* update dependency lefthook to v2.2.4 ([#480](https://github.com/nozomiishii/git-harvest/issues/480)) ([471d783](https://github.com/nozomiishii/git-harvest/commit/471d78399b609e8c74f17d951ad7577b801e495f))
+* update dependency lefthook to v2.3.1 ([#496](https://github.com/nozomiishii/git-harvest/issues/496)) ([2014aea](https://github.com/nozomiishii/git-harvest/commit/2014aea81795c7af0b03bee8248504ac18b3fa9f))
+* update dependency oxfmt to v0.81.0 ([#488](https://github.com/nozomiishii/git-harvest/issues/488)) ([117aeea](https://github.com/nozomiishii/git-harvest/commit/117aeea754781bf2f69ea52fd1936b782e365a96))
+* update dependency release-please to v17.12.0 ([#497](https://github.com/nozomiishii/git-harvest/issues/497)) ([990a69f](https://github.com/nozomiishii/git-harvest/commit/990a69f2c89e055267c273ff7fa93710c664a3a6))
+* update dependency tsdown to v0.23.8 ([#492](https://github.com/nozomiishii/git-harvest/issues/492)) ([a41ddc6](https://github.com/nozomiishii/git-harvest/commit/a41ddc6aa70e841ec1c9f740f658427a7dd0b252))
+* update dependency vitest to v5.1.2 ([#478](https://github.com/nozomiishii/git-harvest/issues/478)) ([0ff27c0](https://github.com/nozomiishii/git-harvest/commit/0ff27c0d4a6889599abda2ce680a7b61d8db22fa))
+* update jdx/mise-action action to v5.4.0 ([#485](https://github.com/nozomiishii/git-harvest/issues/485)) ([c785e16](https://github.com/nozomiishii/git-harvest/commit/c785e1696379bc8ac93c4718e1ef222189c45c4d))
+* update jdx/mise-action action to v5.5.0 ([#489](https://github.com/nozomiishii/git-harvest/issues/489)) ([1a22910](https://github.com/nozomiishii/git-harvest/commit/1a2291032e5539c77498384ae26bf75d1695859c))
+* update node.js to v26.14.0 ([#490](https://github.com/nozomiishii/git-harvest/issues/490)) ([2c97076](https://github.com/nozomiishii/git-harvest/commit/2c97076c52d714f6372b61080a3f0533c720587d))
+* update nozomiishii to v2.8.2 ([#486](https://github.com/nozomiishii/git-harvest/issues/486)) ([db9a1e3](https://github.com/nozomiishii/git-harvest/commit/db9a1e389249a158e809399a05111e8186a8537d))
+* update nozomiishii/workflows action to v4.5.2 ([#474](https://github.com/nozomiishii/git-harvest/issues/474)) ([2d0149f](https://github.com/nozomiishii/git-harvest/commit/2d0149f83f8a94144dab301c01b97e17f96c499d))
+* update pnpm to v12.24.0 ([#483](https://github.com/nozomiishii/git-harvest/issues/483)) ([0a932b0](https://github.com/nozomiishii/git-harvest/commit/0a932b0aed6634a664e548087d95058b1a5a0334))
+* update pnpm to v12.25.1 ([#491](https://github.com/nozomiishii/git-harvest/issues/491)) ([99a9482](https://github.com/nozomiishii/git-harvest/commit/99a94823cbde14ca1ca3c7e787d902a1f8d5d2c4))
+* update pnpm to v12.26.0 ([#493](https://github.com/nozomiishii/git-harvest/issues/493)) ([f8dac90](https://github.com/nozomiishii/git-harvest/commit/f8dac90ac23d866c3f8f89a23336b3dd3eb2a9ed))
+* update pnpm to v12.27.0 ([#498](https://github.com/nozomiishii/git-harvest/issues/498)) ([55bd90b](https://github.com/nozomiishii/git-harvest/commit/55bd90b417dc465f546e4c0777e3bb67191d2e50))
+
 ## [0.3.7](https://github.com/nozomiishii/git-harvest/compare/v0.3.6...v0.3.7) (2026-11-27)
 
 
