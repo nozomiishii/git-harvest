@@ -16,7 +16,7 @@ Preview the cleanup:
 npx -y git-harvest@latest --dry-run
 ```
 
-```
+```text
 Worktrees
   ·  ~/.claude/worktrees/foo   untouched   identical to base, no work
   →  ~/.claude/worktrees/done
@@ -28,9 +28,9 @@ Branches
 
 ## Setup (optional)
 
-`npx -y git-harvest@latest` works on its own, but an alias makes it shorter. It always runs the latest version — nothing to update.
+`npx -y git-harvest@latest` works on its own, but an alias makes it shorter. It always runs the latest version, so there is nothing to update.
 
-Git alias — call it as `git harvest`:
+Git alias (call it as `git harvest`):
 
 ```sh
 git config --global alias.harvest '!npx -y git-harvest@latest'
@@ -38,7 +38,7 @@ git config --global alias.harvest '!npx -y git-harvest@latest'
 # or: git config --global alias.harvest '!bunx git-harvest@latest'
 ```
 
-Shell alias — add to `.bashrc` / `.zshrc`:
+Shell alias (add to `.bashrc` / `.zshrc`):
 
 ```sh
 alias ghv='npx -y git-harvest@latest'
@@ -93,7 +93,7 @@ post-merge:
 
 A branch goes through these states:
 
-```
+```text
 untouched
   ↓
 files-changed  →  committed  →  merged
@@ -109,7 +109,7 @@ Deletion targets for each flag (✓ = deleted):
 | committed | reflog recovery (tedious) | · | ✓ | ✓ |
 | merged | fully safe | ✓ | ✓ | ✓ |
 
-The default deletes `merged` only — the most conservative choice, safe even in a post-merge hook.
+The default deletes `merged` only. It is the most conservative choice and safe even in a post-merge hook.
 
 ### Scopes (narrowing the target)
 
@@ -131,9 +131,9 @@ Thresholds are kept per scope. `--committed` affects every scope; `--committed=c
 | `untouched` | clean and no unique commits (identical to base) | kept | `--untouched` |
 | `detached` | a worktree with no branch (detached HEAD) | kept | `--detached` |
 
-An untouched branch is just a ref identical to base, so it is deleted by default. Worktrees signal intent and are kept; branches are just leftover — an intentional asymmetry.
+An untouched branch is just a ref identical to base, so it is deleted by default. Worktrees signal intent and are kept, while branches are removed as leftovers. This asymmetry is intentional.
 
-> WARNING: a detached worktree's commits have no branch ref, and removing the worktree deletes its reflog with it — they can be lost permanently (no reflog recovery).
+> WARNING: a detached worktree's commits have no branch ref, and removing the worktree deletes its reflog with it, so they are lost permanently (no reflog recovery).
 
 ### Status markers
 
@@ -144,7 +144,7 @@ An untouched branch is just a ref identical to base, so it is deleted by default
 | `·` | kept (reason on the right) |
 | `✗` | failed to delete |
 
-```
+```text
 Worktrees
   ·  ~/.claude/worktrees/foo        untouched      identical to base, no work
   ·  ~/repo-hotfix                  detached       no branch
@@ -197,7 +197,7 @@ flowchart TD
     class DeleteMerged delete
 ```
 
-Branches follow the same idea — current HEAD → checked out → classification — and by default only branches already in base (in-base) are deleted.
+Branches follow the same idea (current HEAD → checked out → classification), and by default only branches already in base (in-base) are deleted.
 
 ### Claude Code worktrees
 

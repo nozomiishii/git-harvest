@@ -4,9 +4,9 @@
 
 コマンド・オプション・サブコマンドを追加・変更・削除した場合は、以下を必ず同時に更新する:
 
-1. `lib/flags/help.ts` の `helpText()`（`--help` 出力）
-2. `README.md` の Options / Usage セクション
-3. `README.ja.md` の対応セクション
+- `lib/flags/help.ts` の `helpText()`（`--help` 出力）
+- `README.md` の Options / Usage セクション
+- `README.ja.md` の対応セクション
 
 ## アーキテクチャ概要
 

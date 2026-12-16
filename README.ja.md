@@ -16,7 +16,7 @@ branch と worktree の片付けツール
 npx -y git-harvest@latest --dry-run
 ```
 
-```
+```text
 Worktrees
   ·  ~/.claude/worktrees/foo   untouched   base と同一・作業なし
   →  ~/.claude/worktrees/done
@@ -30,7 +30,7 @@ Branches
 
 `npx -y git-harvest@latest` だけでも動きますが、alias を登録すると短く呼べます。常に最新版が走るので、アップデートも不要です。
 
-Git alias — `git harvest` として呼ぶ:
+Git alias (`git harvest` として呼ぶ):
 
 ```sh
 git config --global alias.harvest '!npx -y git-harvest@latest'
@@ -38,7 +38,7 @@ git config --global alias.harvest '!npx -y git-harvest@latest'
 # または: git config --global alias.harvest '!bunx git-harvest@latest'
 ```
 
-Shell alias — `.bashrc` / `.zshrc` に追加:
+Shell alias (`.bashrc` / `.zshrc` に追加):
 
 ```sh
 alias ghv='npx -y git-harvest@latest'
@@ -93,7 +93,7 @@ post-merge:
 
 branch はこの順に状態が進みます:
 
-```
+```text
 未着手 (untouched)
   ↓
 ファイル変更済  →  commit済  →  merge済
@@ -110,7 +110,7 @@ branch はこの順に状態が進みます:
 | committed | reflog で復旧 (面倒) | · | ✓ | ✓ |
 | merged | 完全に安全 | ✓ | ✓ | ✓ |
 
-デフォルトは `merged` のみ削除 — 最も保守的で、post-merge hook でも安全です。
+デフォルトは `merged` のみ削除します。最も保守的で、post-merge hook でも安全です。
 
 ### scope (削除対象の絞り込み)
 
@@ -132,7 +132,7 @@ branch はこの順に状態が進みます:
 | `untouched` | clean かつ独自コミット無し (base と同一) | 保護 | `--untouched` |
 | `detached` | branch を持たない worktree (HEAD detached) | 保護 | `--detached` |
 
-untouched な branch は base と同一の ref でしかないため、デフォルトで削除されます。worktree は作業の意図を示すので保護し、branch は残骸として消す — 意図的な非対称です。
+untouched な branch は base と同一の ref でしかないため、デフォルトで削除されます。worktree は作業の意図を示すので保護し、branch は残骸として消します。これは意図的な非対称です。
 
 > ⚠ detached worktree の commit は branch ref が無く、worktree 削除でその reflog も一緒に消えるため恒久的に失われます (reflog でも復旧不可)。
 
@@ -145,7 +145,7 @@ untouched な branch は base と同一の ref でしかないため、デフォ
 | `·` | 残す (右に理由) |
 | `✗` | 削除失敗 |
 
-```
+```text
 Worktrees
   ·  ~/.claude/worktrees/foo        untouched      base と同一・作業なし
   ·  ~/repo-hotfix                  detached       branch 無し
