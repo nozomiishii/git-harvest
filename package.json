@@ -45,11 +45,11 @@
     "typecheck": "tsc"
   },
   "devDependencies": {
-    "@nozomiishii/commitlint-config": "2.8.2",
-    "@nozomiishii/eslint-config": "2.8.2",
-    "@nozomiishii/lefthook-config": "2.8.2",
-    "@nozomiishii/oxfmt-config": "2.8.2",
-    "@nozomiishii/tsconfig": "2.8.2",
+    "@nozomiishii/commitlint-config": "2.11.0",
+    "@nozomiishii/eslint-config": "2.11.0",
+    "@nozomiishii/lefthook-config": "2.11.0",
+    "@nozomiishii/oxfmt-config": "2.11.0",
+    "@nozomiishii/tsconfig": "2.11.0",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "lefthook": "2.3.3",
