@@ -28,4 +28,5 @@ dist
 *.log
 *.log.*
 
+# Worktree
 .worktrees/
