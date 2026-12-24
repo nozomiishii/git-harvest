@@ -1,4 +1,4 @@
 // @see https://oxc.rs/docs/guide/usage/formatter/config
-// @see https://github.com/nozomiishii/configs/tree/main/packages/oxfmt-config
+// @see https://github.com/nozomiishii/config
 
-export { default } from "@nozomiishii/oxfmt-config";
+export { default } from "@nozomiishii/config/oxfmt";
