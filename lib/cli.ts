@@ -119,7 +119,14 @@ function readFlags(argv: string[]): Flags | undefined {
   }
 }
 
-if (isEntrypoint()) {
+/**
+CLI として直接実行された場合に main を起動し、未捕捉エラーを終了コード 2 に変換する。
+*/
+async function runEntrypoint(): Promise<void> {
+  if (!isEntrypoint()) {
+    return;
+  }
+
   try {
     await main(process.argv.slice(2));
   } catch (error) {
@@ -128,3 +135,5 @@ if (isEntrypoint()) {
     process.exitCode = 2;
   }
 }
+
+await runEntrypoint();

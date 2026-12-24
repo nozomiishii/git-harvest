@@ -1,5 +1,5 @@
 {
-  "extends": "@nozomiishii/tsconfig/tsconfig.json",
+  "extends": "@nozomiishii/config/tsconfig",
   "compilerOptions": {
     "types": ["node"]
   }
