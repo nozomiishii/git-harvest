@@ -8,6 +8,6 @@ lockfile = true
 [tasks.setup]
 description = "Install tools and dependencies"
 run = """
-mise install --locked
+mise install
 mise exec -- pnpm install
 """
