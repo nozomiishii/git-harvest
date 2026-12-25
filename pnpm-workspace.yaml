@@ -1,7 +1,6 @@
 allowBuilds:
   "@swc/core": true
   esbuild: true
-  lefthook: true
   unrs-resolver: true
 
 minimumReleaseAgeExclude:
