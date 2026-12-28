@@ -69,7 +69,7 @@ Or delete everything:
 git harvest --yolo
 ```
 
-`--committed` accepts an optional scope (`=worktree`, `=claude-worktree`, `=codex-worktree`, `=antigravity-worktree`, `=grok-worktree`, `=branch`). `--files-changed` accepts worktree scopes only (`=worktree`, `=claude-worktree`, `=codex-worktree`, `=antigravity-worktree`, `=grok-worktree`). See [Scopes](#scopes-narrowing-the-target) for details.
+`--committed` accepts any scope (`--committed=<scope>`), and `--files-changed` accepts worktree scopes only (`--files-changed=<scope>`). See [Scopes](#scopes-narrowing-the-target) for available scopes.
 
 ## Automate (optional)
 
@@ -199,32 +199,15 @@ flowchart TD
 
 Branches follow the same idea (current HEAD → checked out → classification), and by default only branches already in base (in-base) are deleted.
 
-### Claude Code worktrees
+### Agent worktrees
 
-git-harvest detects running [Claude Code](https://claude.ai/code) sessions and protects their worktrees.
+Each supported agent's managed worktrees map to its own scope in [Scopes](#scopes-narrowing-the-target), follow the same stage thresholds as normal worktrees, and can be targeted individually (e.g. `--committed=claude-worktree`). When a running session or non-archived conversation matches a worktree, git-harvest protects it as `session running`. If a session file or database is missing or unreadable, that check is skipped and normal stage classification applies. For Antigravity, a missing or unreadable annotation file is treated as non-archived so the worktree stays protected.
 
-| path | purpose |
-|---|---|
-| `~/.claude/sessions/<pid>.json` | detect a running session (match the worktree by `cwd` + confirm the process with `kill -0 pid`) |
+| agent | scope | session source | `session running` condition |
+| --- | --- | --- | --- |
+| [Claude Code](https://claude.ai/code) | `claude-worktree` | `~/.claude/sessions/<pid>.json` | `cwd` inside worktree + live process (`kill -0 pid`) |
+| Codex app | `codex-worktree` | `$CODEX_HOME/state_*.sqlite` (default `~/.codex/...`) | non-archived user thread with `cwd` inside worktree |
+| Antigravity | `antigravity-worktree` | `~/.gemini/antigravity/conversation_summaries.db`, `~/.gemini/antigravity/annotations/<conversation-id>.pbtxt` (archival status) | non-archived, non-killed root conversation with `workspace_uris` inside worktree |
+| Grok Build | `grok-worktree` | `$GROK_HOME/active_sessions.json` (default `~/.grok/...`) | `cwd` inside worktree + live process (`kill -0 pid`) |
 
-Worktrees under `.claude/worktrees/` belong to the `claude-worktree` scope and follow the same stage thresholds as normal worktrees (always protected while a session is running). Use a scope, e.g. `--committed=claude-worktree`, to target claude worktrees only.
-
-A session is considered running when a matching local process is alive (`~/.claude/sessions/<pid>.json` exists and `kill -0 pid` succeeds). Remote Control's iPhone status (Connected / Disconnected / Archived) is not distinguished. The conversation history (`~/.claude/projects/<encoded-cwd>/<session-id>.jsonl`) survives even when the worktree is removed, so `claude --resume <session-id>` resumes where you left off.
-
-### Codex app worktrees
-
-Codex creates app-managed worktrees under `$CODEX_HOME/worktrees` (usually `~/.codex/worktrees`). Those worktrees are treated as the `codex-worktree` scope and judged by the same stage thresholds as normal worktrees. Use a scope, e.g. `--committed=codex-worktree`, to target Codex worktrees only.
-
-When the Codex thread database (`$CODEX_HOME/state_*.sqlite`) has an active (non-archived) user thread whose cwd falls inside a worktree, git-harvest keeps that worktree as `session running`. When the database is missing or unreadable, the check is skipped and normal stage classification applies.
-
-### Antigravity worktrees
-
-Antigravity creates managed worktrees under `~/.gemini/antigravity/worktrees`. Those worktrees are treated as the `antigravity-worktree` scope and judged by the same stage thresholds as normal worktrees. Use a scope, e.g. `--committed=antigravity-worktree`, to target Antigravity worktrees only.
-
-When the Antigravity conversation database (`~/.gemini/antigravity/conversation_summaries.db`) has an active (non-archived, non-killed) root conversation whose workspace (`workspace_uris`) falls inside a worktree, git-harvest keeps that worktree as `session running`. Archival status is read from `~/.gemini/antigravity/annotations/<conversation-id>.pbtxt`. When the database is missing or unreadable, the check is skipped and normal stage classification applies.
-
-### Grok Build worktrees
-
-Grok Build creates managed worktrees under `$GROK_HOME/worktrees` (usually `~/.grok/worktrees`). Those worktrees are treated as the `grok-worktree` scope and judged by the same stage thresholds as normal worktrees. Use a scope, e.g. `--committed=grok-worktree`, to target Grok Build worktrees only.
-
-When the active session registry (`$GROK_HOME/active_sessions.json`) has an entry whose `cwd` falls inside a worktree and whose `pid` is alive (`kill -0 pid`), git-harvest keeps that worktree as `session running`. When the file is missing or unreadable, the check is skipped and normal stage classification applies.
+For Claude Code, only a live local process is checked; Remote Control's iPhone status (Connected / Disconnected / Archived) is not distinguished. Conversation history (`~/.claude/projects/<encoded-cwd>/<session-id>.jsonl`) remains after a worktree is deleted, so `claude --resume <session-id>` resumes where you left off.

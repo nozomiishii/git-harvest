@@ -56,7 +56,7 @@ git harvest --untouched
 # 編集済みファイルの作業がある worktree も削除
 git harvest --files-changed
 
-#　コミット済みの作業がある worktree も削除
+# コミット済みの作業がある worktree / branch も削除
 git harvest --committed
 ```
 
@@ -69,7 +69,7 @@ git harvest --committed
 git harvest --yolo
 ```
 
-`--committed` は scope で対象を絞れます (`=worktree` / `=claude-worktree` / `=codex-worktree` / `=antigravity-worktree` / `=grok-worktree` / `=branch`)。`--files-changed` は worktree scope のみ (`=worktree` / `=claude-worktree` / `=codex-worktree` / `=antigravity-worktree` / `=grok-worktree`)。詳しくは scope セクション参照。
+`--committed` は任意の scope (`--committed=<scope>`)、`--files-changed` は worktree 系の scope (`--files-changed=<scope>`) で対象を絞れます。使える scope の一覧は [scope](#scope-削除対象の絞り込み) を参照してください。
 
 ## 自動化 (任意)
 
@@ -85,8 +85,8 @@ post-merge:
   commands:
     git-harvest:
       run: npx -y git-harvest@latest
-      # or: pnpx git-harvest@latest
-      # or: bunx git-harvest@latest
+      # または: pnpx git-harvest@latest
+      # または: bunx git-harvest@latest
 ```
 
 ## 動作内容
@@ -118,9 +118,9 @@ branch はこの順に状態が進みます:
 |---|---|
 | `worktree` | 通常パスの worktree |
 | `claude-worktree` | `.claude/worktrees/` 配下の worktree |
-| `codex-worktree` | `$CODEX_HOME/worktrees` 配下の worktree |
+| `codex-worktree` | `$CODEX_HOME/worktrees` (通常は `~/.codex/worktrees`) 配下の worktree |
 | `antigravity-worktree` | `~/.gemini/antigravity/worktrees` 配下の worktree |
-| `grok-worktree` | `$GROK_HOME/worktrees` 配下の worktree |
+| `grok-worktree` | `$GROK_HOME/worktrees` (通常は `~/.grok/worktrees`) 配下の worktree |
 | `branch` | ブランチ |
 
 閾値は scope ごとに保持されます。`--committed` は全 scope、`--committed=claude-worktree` はその scope だけに効きます。複数指定は comma 区切り (`--committed=worktree,branch`) か、フラグの繰り返しです。
@@ -200,33 +200,15 @@ flowchart TD
 
 branch 側も同じ考え方で、current HEAD → checked out → 分類の順に判定し、デフォルトでは base に取り込み済み (in-base) のみ削除します。
 
-### Claude Code の worktrees
+### エージェントの worktree
 
-git-harvest は実行中の [Claude Code](https://claude.ai/code) セッションを検出し、その worktree を保護します。
+対応エージェントが管理する worktree は [scope](#scope-削除対象の絞り込み) の各 scope に割り当てられ、通常の worktree と同じステージ閾値で判定されます。`--committed=claude-worktree` のように scope 指定で個別に対象にすることもできます。実行中のセッションや未アーカイブの会話が worktree に一致する場合は `session running` として保護します。参照ファイルや DB が無い・読めない場合はこのチェックをスキップし、通常のステージ判定に戻ります。ただし Antigravity の annotation ファイルが無い・読めない場合は、安全側として未アーカイブ扱いのまま保護します。
 
-| パス | 用途 |
-|---|---|
-| `~/.claude/sessions/<pid>.json` | 実行中セッションの検出 (`cwd` で worktree を一致確認 + `kill -0 pid` で生存確認) |
+| エージェント | scope | 参照パス | `session running` の判定 |
+| --- | --- | --- | --- |
+| [Claude Code](https://claude.ai/code) | `claude-worktree` | `~/.claude/sessions/<pid>.json` | `cwd` が worktree 配下 + プロセス生存 (`kill -0 pid`) |
+| Codex app | `codex-worktree` | `$CODEX_HOME/state_*.sqlite` (通常は `~/.codex/...`) | 未アーカイブの user thread で `cwd` が worktree 配下 |
+| Antigravity | `antigravity-worktree` | `~/.gemini/antigravity/conversation_summaries.db`, `~/.gemini/antigravity/annotations/<conversation-id>.pbtxt` (アーカイブ状態) | 未アーカイブかつ未終了の root 会話で `workspace_uris` が worktree 配下 |
+| Grok Build | `grok-worktree` | `$GROK_HOME/active_sessions.json` (通常は `~/.grok/...`) | `cwd` が worktree 配下 + プロセス生存 (`kill -0 pid`) |
 
-`.claude/worktrees/` 配下は `claude-worktree` scope として扱われ、通常の worktree と同じステージ閾値で判定されます (実行中セッションがあれば常に保護)。`--committed=claude-worktree` のように scope 指定で claude worktree だけ削除対象にもできます。
-
-実行中セッションの判定は「ローカルに active な process があるか」(= `~/.claude/sessions/<pid>.json` が一致) だけを判定にします。Remote Control の iPhone 表示 (Connected / Disconnected / Archived) は区別しません。会話履歴 (`~/.claude/projects/<encoded-cwd>/<session-id>.jsonl`) は worktree を消しても残るため、`claude --resume <session-id>` で続きから再開できます。
-
-### Codex app の worktrees
-
-Codex app が管理する worktree は `$CODEX_HOME/worktrees` (通常は `~/.codex/worktrees`) 配下に作られます。その worktree は `codex-worktree` scope として扱われ、通常の worktree と同じステージ閾値で判定されます。`--committed=codex-worktree` のように scope 指定で Codex worktree だけ削除対象にもできます。
-
-Codex のスレッド管理 DB (`$CODEX_HOME/state_*.sqlite`) で active（未アーカイブ）な user thread の cwd がこの worktree 配下の場合、`session running` として保護します。DB が無い・読めない場合は通常のステージ判定に戻ります。
-
-### Antigravity の worktrees
-
-Antigravity が管理する worktree は `~/.gemini/antigravity/worktrees` 配下に作られます。その worktree は `antigravity-worktree` scope として扱われ、通常の worktree と同じステージ閾値で判定されます。`--committed=antigravity-worktree` のように scope 指定で Antigravity worktree だけ削除対象にもできます。
-
-Antigravity の会話 DB (`~/.gemini/antigravity/conversation_summaries.db`) に未アーカイブかつ未終了の root 会話があり、その workspace (`workspace_uris`) がこの worktree 配下の場合、`session running` として保護します。アーカイブ状態は `~/.gemini/antigravity/annotations/<conversation-id>.pbtxt` で判定します。DB が無い・読めない場合は通常のステージ判定に戻ります。
-
-### Grok Build の worktrees
-
-Grok Build が管理する worktree は `$GROK_HOME/worktrees` (通常は `~/.grok/worktrees`) 配下に作られます。その worktree は `grok-worktree` scope として扱われ、通常の worktree と同じステージ閾値で判定されます。`--committed=grok-worktree` のように scope 指定で Grok Build worktree だけ削除対象にもできます。
-
-実行中セッションのレジストリ (`$GROK_HOME/active_sessions.json`) で `cwd` がこの worktree 配下にあり、`kill -0 pid` で生存確認できた場合、`session running` として保護します。ファイルが無い・読めない場合は通常のステージ判定に戻ります。
-
+Claude Code ではローカルに生きているプロセスがあるかだけを判定し、Remote Control の iPhone 表示 (Connected / Disconnected / Archived) は区別しません。会話履歴 (`~/.claude/projects/<encoded-cwd>/<session-id>.jsonl`) は worktree を消しても残るため、`claude --resume <session-id>` で続きから再開できます。
