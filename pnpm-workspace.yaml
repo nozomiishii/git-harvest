@@ -1,7 +1,11 @@
 allowBuilds:
-  "@swc/core": true
   esbuild: true
   unrs-resolver: true
 
 minimumReleaseAgeExclude:
   - "@nozomiishii/*"
+
+# ロックファイルから消えたパッケージの許可設定を自動で削除する
+permissions:
+  unused: prune
+  rules: {}
