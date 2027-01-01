@@ -189,8 +189,8 @@ importers:
         specifier: 21.3.0
         version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
       '@nozomiishii/config':
-        specifier: 1.8.0
-        version: 1.8.0(d29aeb8baca51d1fc79c00da6ef3d275)
+        specifier: 1.9.0
+        version: 1.9.0(d29aeb8baca51d1fc79c00da6ef3d275)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -827,8 +827,8 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@nozomiishii/config@1.8.0':
-    resolution: {integrity: sha512-wmmraGk18jJxZGW4RqMvvmHaYHVeKRcZykWlGQKDSy9VY3Z1qh2vyR4wy3f9WmyR5w1uFxY3fGAb94EEkVs+zQ==}
+  '@nozomiishii/config@1.9.0':
+    resolution: {integrity: sha512-Rd5X1JxvCZ6bauELCCFy+cSDHi0/O7gx7mpJZO0yfamAZtsiFB8JiB7pJVf5tw4OTaekH/PrWbnLvItJmWVo+w==}
     peerDependencies:
       '@commitlint/cli': ^21.3.0
       '@vitest/browser-playwright': ^5.1.2
@@ -4845,7 +4845,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@nozomiishii/config@1.8.0(d29aeb8baca51d1fc79c00da6ef3d275)':
+  '@nozomiishii/config@1.9.0(d29aeb8baca51d1fc79c00da6ef3d275)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/types': 21.3.0
